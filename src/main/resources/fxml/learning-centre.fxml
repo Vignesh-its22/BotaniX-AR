@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.botanix.controller.LearningCentreController"
+      spacing="16">
+
+    <!-- Left Curriculum Sidebar -->
+    <VBox styleClass="card" prefWidth="285" minWidth="250" spacing="10">
+        <Label text="Botanical Curriculum" styleClass="section-heading"/>
+        <ProgressBar fx:id="courseProgressBar" progress="0.0" maxWidth="Infinity"/>
+        <Label fx:id="progressLabel" text="0 of 6 lessons completed" style="-fx-font-size: 12px; -fx-text-fill: #2E7D32; -fx-font-weight: bold;"/>
+        <ListView fx:id="lessonsListView" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <!-- Right Lesson Workspace -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12" minWidth="500">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label fx:id="lessonTitleLabel" text="Lesson Title" wrapText="true"
+                       style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+                <Label fx:id="lessonSummaryLabel" text="" wrapText="true"
+                       style="-fx-font-size: 12.5px; -fx-text-fill: #546E5A;"/>
+            </VBox>
+            <Label fx:id="lessonStatusPill" text="IN PROGRESS" styleClass="warning-pill"/>
+        </HBox>
+
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+            <!-- Structured Lesson Content Column -->
+            <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS" minWidth="320">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="2" right="4" bottom="2" left="2"/></padding>
+                        <Label text="Learning Objectives" styleClass="section-heading"/>
+                        <TextArea fx:id="objectivesArea" editable="false" wrapText="true" prefRowCount="3" minHeight="74"
+                                  style="-fx-control-inner-background: #F4FAF5;"/>
+
+                        <Label text="Detailed Explanation" styleClass="section-heading"/>
+                        <TextArea fx:id="lessonBodyArea" editable="false" wrapText="true" prefRowCount="8" minHeight="165"/>
+
+                        <Label text="Important Points" styleClass="section-heading"/>
+                        <TextArea fx:id="keyPointsArea" editable="false" wrapText="true" prefRowCount="4" minHeight="95"
+                                  style="-fx-control-inner-background: #F4FAF5;"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <!-- Related 3D Plant Model & Relevant 2D Illustration Column -->
+            <VBox spacing="10" prefWidth="375" minWidth="330">
+                <Label text="Related 3D Model (Interactive)" styleClass="section-heading"/>
+                <StackPane fx:id="lesson3DHost" prefHeight="250" minHeight="200" VBox.vgrow="ALWAYS"/>
+                <Label text="Botanical Illustration" styleClass="section-heading"/>
+                <StackPane fx:id="lessonDiagramHost" prefHeight="185" minHeight="160"/>
+            </VBox>
+        </HBox>
+
+        <!-- Lesson Navigation Controls -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="4" right="0" bottom="0" left="0"/></padding>
+            <Button fx:id="btnPrevious" text="◀ Previous" styleClass="secondary-btn" onAction="#handlePrevious"/>
+            <Button fx:id="btnRepeat" text="↻ Repeat" styleClass="secondary-btn" onAction="#handleRepeat"/>
+            <Button fx:id="btnNext" text="Next ▶" styleClass="secondary-btn" onAction="#handleNext"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnMarkComplete" text="✔ Mark Lesson Completed" styleClass="primary-btn" onAction="#handleMarkComplete"/>
+        </HBox>
+    </VBox>
+</HBox>

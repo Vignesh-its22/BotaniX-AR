@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotaniX AR — Interactive 3D Botanical &amp; Flower AR Lab</title>
+    <link rel="icon" type="image/png" href="./icons/botanix-icon.png">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+<div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-title">🌿 BotaniX AR</div>
+            <div class="brand-subtitle">3D Botanical &amp; Flower AR Lab</div>
+        </div>
+        <hr class="sidebar-divider">
+        <nav class="nav-list" id="navList">
+            <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+            <button class="nav-btn" data-view="ar">📷 AR Plant Explorer</button>
+            <button class="nav-btn" data-view="flower-ar">🌸 AR Flower Studio</button>
+            <button class="nav-btn" data-view="library">🌱 Plant Library</button>
+            <button class="nav-btn" data-view="anatomy">🔬 Plant Anatomy</button>
+            <button class="nav-btn" data-view="learning">📘 Learning Centre</button>
+            <button class="nav-btn" data-view="quiz">📝 Quiz &amp; Assessment</button>
+            <button class="nav-btn" data-view="reports">📊 Reports</button>
+            <button class="nav-btn" data-view="admin">🛠️ Admin Panel</button>
+            <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="pill-note">GitHub Pages Edition • WebGL + WebRTC</div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+        <header class="top-header">
+            <div>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <p class="page-subtitle" id="pageSubtitle">Overview of botanical specimens, 3D models, and learning progress</p>
+            </div>
+            <div class="header-badges">
+                <span class="status-pill" id="webGlBadge">WebGL 3D Ready</span>
+                <span class="status-pill" id="storageBadge">Local Storage Ready</span>
+            </div>
+        </header>
+
+        <main class="content-host" id="contentHost"></main>
+    </div>
+</div>
+
+<!-- Printable Markers Modal -->
+<div class="modal-backdrop hidden" id="markersModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>🖨️ Printable BotaniX AR Marker Cards</h3>
+            <button class="danger-btn" id="closeMarkersModal">✕ Close</button>
+        </div>
+        <p class="modal-desc">Print these marker cards or open them on another phone/tablet screen and hold them in front of your webcam for live 6x6 fiducial tracking.</p>
+        <div class="modal-body">
+            <img src="./markers/ALL_MARKERS_PRINT_SHEET.png" alt="Printable BotaniX AR Marker Cards" class="marker-sheet-img">
+        </div>
+    </div>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

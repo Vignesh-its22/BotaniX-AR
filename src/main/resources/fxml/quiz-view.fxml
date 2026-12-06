@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.botanix.controller.QuizController"
+      spacing="14">
+
+    <!-- Quiz Setup Bar -->
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+        <Label text="Topic:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+        <ComboBox fx:id="topicCombo" prefWidth="190"/>
+        <Label text="Questions:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+        <ComboBox fx:id="countCombo" prefWidth="110"/>
+        <Button text="▶ Start New Quiz" styleClass="primary-btn" onAction="#handleStartQuiz"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="questionBankBadge" text="32 Questions Ready" styleClass="status-pill"/>
+    </HBox>
+
+    <!-- Main Split: Active Question Card (Left) + Performance History (Right) -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Active Quiz Card -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12" prefWidth="580">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="questionCounterLabel" text="Question 1 of 10" styleClass="section-heading"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="difficultyPill" text="Easy" styleClass="status-pill"/>
+                <Label fx:id="liveScorePill" text="Score: 0" styleClass="status-pill"/>
+            </HBox>
+
+            <ProgressBar fx:id="quizProgressBar" progress="0.0" maxWidth="Infinity"/>
+
+            <Label fx:id="questionTextLabel" text="Click 'Start New Quiz' to begin your botanical assessment."
+                   wrapText="true" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E2D22;"/>
+
+            <VBox spacing="10" style="-fx-padding: 6 0 6 0;">
+                <RadioButton fx:id="opt1Radio" text="Option A" wrapText="true" style="-fx-font-size: 13.5px;"/>
+                <RadioButton fx:id="opt2Radio" text="Option B" wrapText="true" style="-fx-font-size: 13.5px;"/>
+                <RadioButton fx:id="opt3Radio" text="Option C" wrapText="true" style="-fx-font-size: 13.5px;"/>
+                <RadioButton fx:id="opt4Radio" text="Option D" wrapText="true" style="-fx-font-size: 13.5px;"/>
+            </VBox>
+
+            <Label fx:id="feedbackBannerLabel" text="" wrapText="true" visible="false" managed="false"
+                   style="-fx-padding: 10 12; -fx-background-radius: 10; -fx-font-size: 13px;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnCheckAnswer" text="✔ Submit Answer" styleClass="primary-btn" onAction="#handleSubmitAnswer"/>
+                <Button fx:id="btnNextQuestion" text="Next Question ▶" styleClass="secondary-btn" onAction="#handleNextQuestion" disable="true"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnFinishQuiz" text="Finish &amp; Save Result" styleClass="primary-btn" onAction="#handleFinishQuiz" disable="true"/>
+            </HBox>
+        </VBox>
+
+        <!-- Performance History Table -->
+        <VBox styleClass="card" prefWidth="400" minWidth="360" spacing="10">
+            <Label text="Quiz Performance History (SQLite)" styleClass="section-heading"/>
+            <Label fx:id="summaryBannerLabel" text="Complete a quiz to record your score." wrapText="true"
+                   style="-fx-font-size: 12.5px; -fx-text-fill: #2E7D32; -fx-font-weight: bold;"/>
+            <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTopic" text="Topic" prefWidth="120"/>
+                    <TableColumn fx:id="colScore" text="Score" prefWidth="75"/>
+                    <TableColumn fx:id="colPercent" text="Percent" prefWidth="65"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

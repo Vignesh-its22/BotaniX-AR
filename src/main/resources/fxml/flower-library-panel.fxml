@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.botanix.controller.FlowerLibraryController"
+      styleClass="card" spacing="10" prefWidth="335" minWidth="310">
+
+    <Label text="🌸 3D Flower Library (10 Species)" styleClass="section-heading"/>
+
+    <!-- Live 3D Selection Preview -->
+    <StackPane fx:id="preview3DHost" prefHeight="132" minHeight="120"/>
+
+    <VBox spacing="2" style="-fx-background-color: #F4FAF5; -fx-padding: 7 10 7 10; -fx-background-radius: 8; -fx-border-color: #D7E8D9; -fx-border-radius: 8;">
+        <Label fx:id="selectedFlowerNameLabel" text="Hibiscus" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #1B5E20;"/>
+        <Label fx:id="selectedFlowerInfoLabel" text="Select a flower to preview its 3D model, then click Add to Camera."
+               wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #4A6350;"/>
+    </VBox>
+
+    <TextField fx:id="searchField" promptText="Filter flowers (Hibiscus, Rose, Lotus, Orchid...)"/>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        <content>
+            <VBox fx:id="flowerCardsContainer" spacing="8">
+                <padding><Insets top="2" right="4" bottom="4" left="2"/></padding>
+            </VBox>
+        </content>
+    </ScrollPane>
+</VBox>

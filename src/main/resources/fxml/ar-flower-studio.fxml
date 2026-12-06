@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.botanix.controller.ARFlowerPlacementController"
+      spacing="14">
+
+    <!-- Left Column: Reusable 10-Species 3D Flower Library Panel -->
+    <fx:include fx:id="flowerLibrary" source="flower-library-panel.fxml"/>
+
+    <!-- Right Column: Live Camera AR Viewport + Multi-Flower Interactive Controls -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS" minWidth="560">
+
+        <!-- Camera & Tracking Bar -->
+        <FlowPane styleClass="card" hgap="7" vgap="6" alignment="CENTER_LEFT">
+            <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+            <Label text="Camera:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+            <ComboBox fx:id="cameraSelector" prefWidth="175"/>
+            <Button text="↻ Scan" styleClass="secondary-btn" style="-fx-padding: 6 10 6 10;" onAction="#handleScanCameras"/>
+            <Button fx:id="btnStartCamera" text="▶ Start Camera" styleClass="primary-btn" style="-fx-padding: 6 12 6 12;" onAction="#handleStartCamera"/>
+            <Button fx:id="btnPauseResume" text="⏸ Pause" styleClass="secondary-btn" style="-fx-padding: 6 10 6 10;" onAction="#handlePauseResume" disable="true"/>
+            <Button fx:id="btnStopCamera" text="⏹ Stop" styleClass="danger-btn" style="-fx-padding: 6 10 6 10;" onAction="#handleStopCamera" disable="true"/>
+            <ToggleButton fx:id="btnMarkerTracking" text="🎯 Marker Tracking: ON" selected="true" styleClass="secondary-btn" style="-fx-padding: 6 10 6 10;"/>
+            <Button text="🖨 Markers" styleClass="secondary-btn" style="-fx-padding: 6 10 6 10;" onAction="#handleShowMarkersDialog"/>
+        </FlowPane>
+
+        <!-- Main Composited AR Camera + Transparent 3D SubScene Viewport -->
+        <VBox styleClass="card" spacing="8" VBox.vgrow="ALWAYS">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Real-Time Flower AR Viewport" styleClass="section-heading"/>
+                <Button text="🎯 Demo Marker Track" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10; -fx-font-size: 11.5px;" onAction="#handleDemoMarkerTrack"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="trackingStatusBadge" text="READY" styleClass="status-pill"/>
+            </HBox>
+
+            <StackPane fx:id="arViewportHost" VBox.vgrow="ALWAYS" prefHeight="340" minHeight="250"/>
+
+            <Label fx:id="placementStatusLabel"
+                   text="Select any flower on the left and click '+ Add to Camera'. Hold a marker card or click inside the viewport in Demo Placement Mode."
+                   wrapText="true" styleClass="status-pill" maxWidth="Infinity"/>
+        </VBox>
+
+        <!-- Interactive Per-Flower AR Controls -->
+        <VBox styleClass="card" spacing="8">
+            <padding><Insets top="9" right="12" bottom="9" left="12"/></padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Selected AR Flower:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+                <ComboBox fx:id="placedFlowerSelector" prefWidth="215" promptText="None placed yet"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="➕ Add Flower" styleClass="primary-btn" style="-fx-padding: 6 11 6 11;" onAction="#handleAddFlower"/>
+                <Button text="🗑 Remove Selected" styleClass="danger-btn" style="-fx-padding: 6 11 6 11;" onAction="#handleRemoveSelected"/>
+                <Button text="🧹 Clear All" styleClass="danger-btn" style="-fx-padding: 6 11 6 11;" onAction="#handleClearAll"/>
+            </HBox>
+
+            <FlowPane hgap="7" vgap="6" alignment="CENTER_LEFT">
+                <Button text="↺ Rotate Left" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleRotateLeft"/>
+                <Button text="↻ Rotate Right" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleRotateRight"/>
+                <Button text="🔍+ Increase Size" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleIncreaseSize"/>
+                <Button text="🔍− Decrease Size" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleDecreaseSize"/>
+                <Button text="⬆ Move Up" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleMoveUp"/>
+                <Button text="⬇ Move Down" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleMoveDown"/>
+                <Button text="⌖ Reset Position" styleClass="secondary-btn" style="-fx-padding: 5 10 5 10;" onAction="#handleResetPosition"/>
+            </FlowPane>
+        </VBox>
+    </VBox>
+</HBox>

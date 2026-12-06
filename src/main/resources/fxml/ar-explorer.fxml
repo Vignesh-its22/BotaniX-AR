@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.botanix.controller.ARExplorerController"
+      spacing="12">
+
+    <!-- Camera & Demo Controls Bar -->
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+        <Label text="Camera:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+        <ComboBox fx:id="cameraSelector" prefWidth="240"/>
+        <Button text="↻ Scan" styleClass="secondary-btn" onAction="#handleScanCameras"/>
+        <Button fx:id="btnStartCamera" text="▶ Start Camera" styleClass="primary-btn" onAction="#handleStartCamera"/>
+        <Button fx:id="btnPauseResume" text="⏸ Pause" styleClass="secondary-btn" onAction="#handlePauseResume" disable="true"/>
+        <Button fx:id="btnStopCamera" text="⏹ Stop" styleClass="danger-btn" onAction="#handleStopCamera" disable="true"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🖨️ Printable Markers" styleClass="secondary-btn" onAction="#handleShowMarkersDialog"/>
+    </HBox>
+
+    <!-- Main Split: Left Webcam AR Feed | Right 3D Model + Botanical Info -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Left: Live Camera / Marker Testing Mode -->
+        <VBox styleClass="card" spacing="10" prefWidth="520" HBox.hgrow="SOMETIMES">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Live AR Marker Scanner" styleClass="section-heading"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="trackingModeBadge" text="READY" styleClass="status-pill"/>
+            </HBox>
+
+            <StackPane fx:id="cameraFeedContainer" prefHeight="340" minHeight="260" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: #102415; -fx-background-radius: 12; -fx-border-color: #2E7D32; -fx-border-radius: 12;">
+                <ImageView fx:id="cameraImageView" fitWidth="480" fitHeight="330" preserveRatio="true"/>
+                <VBox fx:id="noCameraOverlay" alignment="CENTER" spacing="8" style="-fx-padding: 20;">
+                    <Label text="📷 Camera Inactive" style="-fx-text-fill: #E8F5E9; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label text="Click 'Start Camera' for live webcam scanning, or use Marker Testing / Demo Mode below to verify OpenCV recognition on each marker card."
+                           wrapText="true" textAlignment="CENTER" style="-fx-text-fill: #A5D6A7; -fx-font-size: 12.5px;"/>
+                </VBox>
+            </StackPane>
+
+            <Label fx:id="detectionBannerLabel"
+                   text="No marker detected. Hold a printed BotaniX AR marker card steadily inside the camera frame."
+                   wrapText="true" styleClass="warning-pill" maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <!-- Explicit Marker Testing & Camera-Free Demo Mode -->
+            <VBox spacing="8" style="-fx-background-color: #F4FAF5; -fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #D7E8D9; -fx-border-radius: 10;">
+                <Label text="DEMO MODE &amp; MARKER TESTING (Verify Each Marker Independently)"
+                       style="-fx-font-weight: bold; -fx-text-fill: #1B5E20; -fx-font-size: 11.5px;"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="demoPlantSelector" prefWidth="195"/>
+                    <Button text="🔍 Test Marker" styleClass="primary-btn" onAction="#handleRunDemoDetection"/>
+                    <Button text="✔ Test All 6" styleClass="secondary-btn" onAction="#handleTestAllMarkers"/>
+                    <Button text="📂 Image File" styleClass="secondary-btn" onAction="#handleTestImageFile"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- Right: 3D Interactive Plant Viewport & Plant Metadata -->
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="520">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="2">
+                    <Label fx:id="detectedPlantTitle" text="Awaiting Marker Detection" styleClass="section-heading"/>
+                    <Label fx:id="detectedPlantScientific" text="Detect a marker or run Marker Test to inspect the complete 3D plant"
+                           style="-fx-font-style: italic; -fx-text-fill: #546E5A; -fx-font-size: 12.5px;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="detectedMarkerPill" text="Marker: None" styleClass="status-pill"/>
+            </HBox>
+
+            <StackPane fx:id="viewport3DHost" prefHeight="330" minHeight="260" VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Label text="Inspect Part:" style="-fx-font-weight: bold; -fx-text-fill: #1B5E20;"/>
+                <Button text="All" styleClass="secondary-btn" onAction="#showCompletePlant"/>
+                <Button text="Root" styleClass="secondary-btn" onAction="#highlightRoot"/>
+                <Button text="Stem" styleClass="secondary-btn" onAction="#highlightStem"/>
+                <Button text="Leaf" styleClass="secondary-btn" onAction="#highlightLeaf"/>
+                <Button text="Flower" styleClass="secondary-btn" onAction="#highlightFlower"/>
+                <Button text="Fruit" styleClass="secondary-btn" onAction="#highlightFruit"/>
+                <Button text="Seed" styleClass="secondary-btn" onAction="#highlightSeed"/>
+            </HBox>
+
+            <TextArea fx:id="detectedPlantInfoArea" editable="false" wrapText="true" prefRowCount="4"
+                      text="Botanical classification, habitat, uses, and selected part anatomy appear here when a marker is matched."/>
+        </VBox>
+    </HBox>
+</VBox>
